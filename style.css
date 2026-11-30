@@ -398,7 +398,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; list-style: none; margin: 0; padding: 0; }
 .works-more { justify-content: center; margin-top: 48px; }
 .works__card { cursor: pointer; }
-.works__card-media { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: var(--paper); }
+.works__card-media { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper); }
 .works__card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .works__card:hover .works__card-media img { transform: scale(1.05); }
 .works__card-title { margin: 16px 0 6px; font-family: var(--f-serif); font-weight: 600; font-size: 17px; line-height: 1.6; }
