@@ -250,7 +250,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .stack__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
 .stack__card img.is-show { opacity: 1; }
-.stack__card--1 { width: 60%; aspect-ratio: 4 / 3; left: 0; top: 14%; --r: -4deg; animation-delay: .3s, 1.8s; }
+.stack__card--1 { width: 60%; aspect-ratio: 16 / 10; left: 0; top: 14%; --r: -4deg; animation-delay: .3s, 1.8s; }
 .stack__card--2 { width: 40%; aspect-ratio: 4 / 5; right: 2%; top: 4%; --r: 5deg; }
 .stack__card--3 { width: 54%; aspect-ratio: 16 / 11; left: 26%; bottom: 6%; --r: -2deg; background: var(--night); }
 .stack__card { transform: rotate(var(--r)) translate(var(--mx, 0), var(--my, 0)); }
@@ -367,7 +367,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case__media { position: sticky; top: calc(var(--header-h) + 24px); }
 .case__media img { border-radius: var(--radius); box-shadow: 0 30px 60px -36px rgba(46, 56, 69, .5); }
 .case__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
-.case__thumbs img { border-radius: 8px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: none; cursor: pointer; opacity: .6; transition: opacity .3s; }
+.case__thumbs img { border-radius: 8px; aspect-ratio: 16 / 10; object-fit: cover; box-shadow: none; cursor: pointer; opacity: .6; transition: opacity .3s; }
 .case__thumbs img.is-active, .case__thumbs img:hover { opacity: 1; }
 .case__no { font-family: var(--f-en); font-style: italic; font-size: 64px; line-height: 1; color: var(--accent); opacity: .5; }
 .case__title { margin: 8px 0 0; font-family: var(--f-serif); font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.5; }
