@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: http://ogp.me/ns#">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5NFSF7SV6F"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-5NFSF7SV6F');
+	</script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<meta name="description" content="POSIPRO CREATEの開発。地味に手間のかかる作業を紐解いて整理し、ツールと学習ゲームで簡単にしています。">
+	<title>DEVELOPMENT｜POSIPRO CREATE</title>
+	<link rel="icon" href="images/favicon.ico">
+	<!-- OGP -->
+	<meta property="og:title" content="DEVELOPMENT｜POSIPRO CREATE">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://hizumippc.github.io/posipro_creat/development.html">
+	<meta property="og:image" content="https://hizumippc.github.io/posipro_creat/images/ogp.png">
+	<meta property="og:description" content="POSIPRO CREATEの開発。地味に手間のかかる作業を紐解いて整理し、ツールと学習ゲームで簡単にしています。">
+	<!-- フォント -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="reset.min.css">
+	<link rel="stylesheet" href="style.css">
+	<!-- スクロールでふわっと出す準備（ちらつき防止のため先に読む） -->
+	<script>if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-reveal');}</script>
+	<script src="script.js" defer></script>
+</head>
+<body class="t-dev">
+
+<header class="header" id="header">
+  <div class="header__inner container">
+    <a href="index.html" class="logo"><img class="logo__b" src="images/posipro_logo.png" alt="POSIPRO CREATE"><img class="logo__w" src="images/posipro_logo_w.png" alt="POSIPRO CREATE"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list">
+        <li><a href="design.html" class="gnav__link"><span class="dot dot--design"></span>DESIGN</a></li>
+        <li><a href="marketing.html" class="gnav__link"><span class="dot dot--marketing"></span>MARKETING</a></li>
+        <li><a href="development.html" class="gnav__link"><span class="dot dot--dev"></span>DEVELOPMENT</a></li>
+        <li><a href="about.html" class="gnav__link">ABOUT</a></li>
+        <li><a href="contact.html" class="gnav__cta">CONTACT</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-hero" data-colophon="DEVELOPMENT — MAKE IT SIMPLE">
+  <div class="container">
+    <p class="page-hero__num">03 — Development</p>
+    <h1 class="page-hero__en" data-split>Development</h1>
+    <p class="page-hero__jp reveal">毎回の「めんどう」を、小さな道具で減らす。</p>
+    <p class="page-hero__lead reveal">同じ書類を何度も作る、作業のたびに複数のフォルダを開く、管理ツールが複数にわたっている。そんな地味に手間のかかる作業を、紐解いて整理し、簡単にしています。</p>
+    <p class="term reveal"><b>$</b> posipro build<br><span data-type="企画 → 仕様 → 実装 → 触って直す → 公開"></span><span class="term__cursor"></span></p>
+  </div>
+</div>
+
+<main>
+  <!-- ご依頼できること -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">What you can ask</p>
+        <h2 class="title">こんな「めんどう」、<br class="sp-only">ありませんか。</h2>
+      </div>
+      <div class="ask">
+        <div class="ask__item reveal"><p class="ask__worry">同じ項目を打ち直している</p><h3>書類づくり</h3><p>見積書や請求書に代表される、複数に同じ項目を入力するものを一括で反映。複数の書類を一箇所で管理し、他書類と混ざらない仕組み化を実施。</p></div>
+        <div class="ask__item reveal"><p class="ask__worry">内容の確認・テンプレートの差し替え</p><h3>計算・チェック</h3><p>確認や差し替えが必要な箇所をあらかじめ選択・入力した状態でテンプレートのコピーをできるようにするなど、ミスを防ぐ仕組みを組み込みツール化を実施。</p></div>
+        <div class="ask__item reveal"><p class="ask__worry">学習のハードル</p><h3>教える・伝える</h3><p>診断やゲームの形で、手を動かしながら習得できる導線作りを実施。教育業界経験を活かして学習者の現状に合わせたレベルアップ計画を盛り込みます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 受注書類一括作成（有料配布のため、販売ページへのリンクのみ） -->
+  <section class="section">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">Product</p>
+        <h2 class="title">フリーランスの書類を、<br class="sp-only">1回の入力で。</h2>
+      </div>
+      <article class="feature-app reveal" data-gallery>
+        <div class="feature-app__gallery">
+          <img src="images/tools/juchu-thumbnail.jpg" alt="受注書類一括作成の紹介画像" data-gallery-main>
+          <div class="feature-app__thumbs" data-gallery-thumbs><img src="images/tools/juchu-thumbnail.jpg" alt="受注書類一括作成の紹介画像1" class="is-active" loading="lazy"><img src="images/tools/juchu-five.jpg" alt="受注書類一括作成の紹介画像2" loading="lazy"><img src="images/tools/juchu-schedule.jpg" alt="受注書類一括作成の紹介画像3" loading="lazy"><img src="images/tools/juchu-local.jpg" alt="受注書類一括作成の紹介画像4" loading="lazy"></div>
+        </div>
+        <div>
+          <div class="chips"><span class="chip chip--line">Windows / Mac</span></div>
+          <h3>受注書類一括作成</h3>
+          <p>見積書・注文請書・納品書・請求書・領収書の5種類を、1回の入力でまとめて作れるデスクトップアプリ。フリーランスや個人事業、小さなお店のやり取りに必要な機能だけをまとめました。</p>
+          <ul class="checks">
+            <li>月額サービスが負担な駆け出しの個人事業主をターゲットに買い切り展開</li>
+            <li>書類番号と期限を自動で入力。消費税（インボイスの端数処理）・源泉徴収・収入印紙の要否も自動計算</li>
+            <li>発行日・期限・入金済みをタイムラインで管理。未入金の案件もひと目でわかる</li>
+            <li>データはサーバーではなくPCの中だけに保存。ネット不要で使用可能</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://posipro-create.booth.pm/items/8939223" target="_blank" rel="noopener" class="btn btn--primary">BOOTHで見る <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="#" class="btn btn--line" aria-disabled="true">noteで見る（近日公開）</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 小さなツール -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">Tools</p>
+        <h2 class="title">小さな「めんどう」を減らす道具</h2>
+      </div>
+      <ul class="tools">
+        <li class="tool reveal">
+          <div class="tool__media"><img src="images/tools/entry-advisor.jpg" alt="応募文アドバイザーの画面" loading="lazy"></div>
+          <div><h3>応募文アドバイザー</h3><p>クラウドソーシングの応募文を、その案件に合わせて作るためのツール。募集文を貼ると、時給の目安、応募文、送る前のチェックまで順番に案内します。</p><p class="tool__tech">HTML / CSS / JavaScript ・ ChatGPT・Claude・Gemini等対話型AIに対応</p></div>
+          <div class="tool__links">
+            <a href="https://hizumippc.github.io/entry-advisor/" target="_blank" rel="noopener" class="btn btn--primary">使ってみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="https://github.com/hizumippc/entry-advisor" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+          </div>
+        </li>
+        <li class="tool reveal">
+          <div class="tool__media"><img src="images/tools/banner-roulette.jpg" alt="バナー練習用 お題ルーレットの画面" loading="lazy"></div>
+          <div><h3>バナー練習用 お題ルーレット</h3><p>サービス・ターゲット・目的・トーン・訴求・サイズをランダムに組み合わせて、実践に近いお題を出します。不自然な組み合わせは出ないように制御しています。</p><p class="tool__tech">HTML / CSS / JavaScript</p></div>
+          <div class="tool__links">
+            <a href="https://hizumippc.github.io/banner-roulette/" target="_blank" rel="noopener" class="btn btn--primary">使ってみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="https://github.com/hizumippc/banner-roulette" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+          </div>
+        </li>
+        <li class="tool reveal">
+          <div class="tool__media"><img src="images/tools/flexbox-playground.jpg" alt="Flexbox Playgroundの画面" loading="lazy"></div>
+          <div><h3>Flexbox Playground</h3><p>Flexboxのレイアウトを、クリックするだけで見ながら試せるツール。選んだ設定のCSSが自動で作られ、ワンクリックでコピーできます。</p><p class="tool__tech">HTML / CSS / JavaScript</p></div>
+          <div class="tool__links">
+            <a href="https://hizumippc.github.io/flexbox-playground/" target="_blank" rel="noopener" class="btn btn--primary">使ってみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="https://github.com/hizumippc/flexbox-playground" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+          </div>
+        </li>
+        <li class="tool reveal">
+          <div class="tool__media"><img src="images/tools/mercari-shipping-cost-checker.jpg" alt="メルカリ便 送料最安チェッカーの画面" loading="lazy"></div>
+          <div><h3>メルカリ便 送料最安チェッカー</h3><p>発送するもののサイズ・厚さ・重さを選ぶだけで、使える発送方法の中から送料が安い上位3つを表示します。</p><p class="tool__tech">HTML / CSS / JavaScript</p></div>
+          <div class="tool__links">
+            <a href="https://hizumippc.github.io/Mercari-Shipping-Cost-Checker/" target="_blank" rel="noopener" class="btn btn--primary">使ってみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="https://github.com/hizumippc/Mercari-Shipping-Cost-Checker" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Lab：学習ゲーム -->
+  <section class="section">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">Lab</p>
+        <h2 class="title">遊んで覚える、<br class="sp-only">スイーツの学習ゲーム。</h2>
+        <p class="lead">コードやAIの使い方を、ゲームで楽しく理解・習得することを目的として制作。「美味しいもの」の世界観で展開しています。</p>
+      </div>
+      <div class="lab">
+        <article class="lab-card reveal">
+          <div class="lab-card__media"><img src="images/lab/nosenose.jpg" alt="のせのせクリームソーダの画面" loading="lazy"></div>
+          <div class="lab-card__body">
+            <p class="lab-card__series">// sweets-games #01</p>
+            <h3>のせのせクリームソーダ</h3>
+            <p class="lab-card__catch">Flexboxで、アイスをのせよう。</p>
+            <dl>
+              <dt>作った理由</dt><dd>無料の学習サイトでは問題がいつも同じで、2回目以降の新鮮さがなくなっていた。毎回ちがう問題が出ること、点数と結果のシェアでSNS等で励まし合える仕組みに需要を感じた。</dd>
+              <dt>工夫</dt><dd>練習と挑戦の2モード。挑戦は正確さ・速さ・無駄のなさで採点。between と around の違いが目で分かるよう、箱に点線の枠を配置。</dd>
+              <dt>技術</dt><dd>HTML / CSS / JavaScript</dd>
+            </dl>
+            <div class="btn-row">
+              <a href="https://hizumippc.github.io/flexbox-creamsoda/" target="_blank" rel="noopener" class="btn btn--primary">遊んでみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a href="https://github.com/hizumippc/flexbox-creamsoda" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="lab-card reveal">
+          <div class="lab-card__media"><img src="images/lab/aichan.jpg" alt="あいちゃんの喫茶店の画面" loading="lazy"></div>
+          <div class="lab-card__body">
+            <p class="lab-card__series">// sweets-games #02</p>
+            <h3>あいちゃんの喫茶店</h3>
+            <p class="lab-card__catch">AIのバイトに、伝わる指示を。</p>
+            <dl>
+              <dt>作った理由</dt><dd>AIへの指示「プロンプト」が対話型AIの発達により「会話」でも成り立つようになっているが、入れておくべきキーワードは必要。そのキーワードは覚えておく必要があると考え、ゲームを通して暗記できる仕組み化を目指した。</dd>
+              <dt>工夫</dt><dd>前提・制約・形式・目的・役割を、日を追うごとに1つずつ解放。伝わった／伝わらなかったを要素ごとに見せ、解答例の指示は自分のAIでも試せるよう明記。ゲームの中で外部のサービスには繋がず、JavaScript内でキーワードの生成を行い、トークンの消費を回避した。</dd>
+              <dt>技術</dt><dd>HTML / CSS / JavaScript ・ ドット絵もコードで描画</dd>
+            </dl>
+            <div class="btn-row">
+              <a href="https://hizumippc.github.io/aichan-cafe/" target="_blank" rel="noopener" class="btn btn--primary">遊んでみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a href="https://github.com/hizumippc/aichan-cafe" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="lab-card reveal">
+          <div class="lab-card__media"><img src="images/lab/iromaze.jpg" alt="いろまぜデコケーキの画面" loading="lazy"></div>
+          <div class="lab-card__body">
+            <p class="lab-card__series">// sweets-games #03</p>
+            <h3>いろまぜデコケーキ</h3>
+            <p class="lab-card__catch">R・G・Bをまぜて、注文の色に。</p>
+            <dl>
+              <dt>作った理由</dt><dd>Web制作で使うカラーコードは、数字と記号の並びなので色をイメージしにくい。R・G・Bの量で色が決まるしくみを、クリームをまぜる感覚で体験できるようにした。</dd>
+              <dt>工夫</dt><dd>まぜている色はそのままケーキのクリームに反映。注文の色見本とは横に並べず、目で見て合わせる楽しさを残した。色を作る問題と、カラーコードの注文から色を選ぶ問題の2種類。シェア用のリンクで、友だちと同じ注文に挑戦できる。</dd>
+              <dt>技術</dt><dd>HTML / CSS / JavaScript ・ ケーキやお客さんのイラストもコードで描画</dd>
+            </dl>
+            <div class="btn-row">
+              <a href="https://hizumippc.github.io/mix-color/" target="_blank" rel="noopener" class="btn btn--primary">遊んでみる <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a href="https://github.com/hizumippc/mix-color" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 相談への誘導（全ページ共通） -->
+<section class="cta">
+  <div class="cta__marquee" aria-hidden="true">Make the most of challenge — Make the most of challenge — Make the most of challenge — Make the most of challenge — </div>
+  <div class="container reveal">
+    <p class="eyebrow">Contact</p>
+    <h2 class="cta__title">「こんなこともできる？」から、<br class="sp-only">お気軽にどうぞ。</h2>
+    <p class="cta__lead">ご相談・お見積もりは無料です。<br class="sp-only">まだ形になっていないお悩みでも大丈夫です。</p>
+    <div class="btn-row">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYHRfedqKuHA6_KnVPMU_hy7umSQ5cSnj4JZXL8LSedE0rTQ/viewform?usp=header" target="_blank" rel="noopener" class="btn btn--primary">お問い合わせフォーム <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a href="contact.html" class="btn btn--line">メニューと料金を見る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="index.html" class="footer__logo"><img src="images/posipro_logo_w.png" alt="POSIPRO CREATE"></a>
+        <div class="footer__sns">
+          <a href="https://x.com/macha_ppc" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.instagram.com/macha_mama_zaitaku/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://note.com/posipro_create/" target="_blank" rel="noopener" aria-label="note"><svg viewBox="129 130 234 234" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m139.57,142.06c41.19,0,97.6-2.09,138.1-1.04,54.34,1.39,74.76,25.06,75.45,83.53.69,33.06,0,127.73,0,127.73h-58.79c0-82.83.35-96.5,0-122.6-.69-22.97-7.25-33.92-24.9-36.01-18.69-2.09-71.07-.35-71.07-.35v158.96h-58.79v-210.22Z"/></svg></a>
+          <a href="https://posipro-create.booth.pm/" target="_blank" rel="noopener" aria-label="BOOTH"><svg viewBox="0 0 1024 1024" width="17" height="17" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M212 1024C94.9156 1024 0 929.084 0 812V212C0 94.9156 94.9156 0 212 0H812C929.084 0 1024 94.9156 1024 212V812C1024 929.084 929.084 1024 812 1024H212ZM773.828 389.068V438.341L832 489.487V611.427H773.828V832H717.139V790.983C717.139 690.28 629.722 608.612 521.875 608.536H521.786H521.744H521.707C521.445 608.536 521.198 608.563 520.963 608.563C455.026 608.963 401.695 658.964 401.695 720.644L401.683 831.946L324.033 832V586.141H286.004C266.227 586.141 250.172 570.098 250.172 550.306V327.26H192V250.007H250.172V227.833H326.272V478.653L438.138 214.382L475.077 214.446L541.093 353.238L608.227 192H650.744L773.828 389.068Z"/></svg></a>
+          <a href="https://github.com/hizumippc" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.78 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.08.78 2.18 0 1.57-.01 2.84-.01 3.23 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__title">Works</p>
+        <ul class="footer__nav">
+          <li><a href="design.html">DESIGN</a></li>
+          <li><a href="marketing.html">MARKETING</a></li>
+          <li><a href="development.html">DEVELOPMENT</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Services</p>
+        <ul class="footer__nav">
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> POSIPRO CREATE All Rights Reserved.</p>
+      <a href="#">PAGE TOP ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
