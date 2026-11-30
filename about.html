@@ -26,7 +26,7 @@
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="reset.min.css">
 	<link rel="stylesheet" href="style.css">
-	<!-- スクロールでふわっと出す準備（ちらつき防止のため先に読む） -->
+	<!-- スクロール表示 -->
 	<script>if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-reveal');}</script>
 	<script src="script.js" defer></script>
 </head>
@@ -79,8 +79,8 @@
     </div>
   </section>
 
-  <!-- 屋号の歩み（スクロールすると、カードが1枚ずつめくれていく） -->
-  <section class="section story-section">
+  <!-- 屋号の歩み -->
+  <section class="section">
     <div class="story-pin" data-story>
       <div class="story-stage">
         <div class="container">
@@ -130,7 +130,7 @@
         <h2 class="profile__name">まちゃ<small>POSIPRO CREATE</small></h2>
         <p class="profile__text">高校生のころから、イラストや文章、配信など、つくって発信する活動を続けてきました。本業では塾の運営と営業、広告営業、キャリアアドバイザーを経験。いまはマーケティングを中心に、デザイン・開発もあわせて、企画から制作、改善まで一貫して携わっています。</p>
         <p class="profile__text">札幌在住ですが、根っからの関西人。子どもを育てながら、「これ、どうしたらもっと伝わるかな？」を考える毎日です。</p>
-        <p class="timeline-legend"><span class="timeline-legend__main">本業</span><span class="timeline-legend__side">副業</span></p>
+        <p class="timeline-legend"><span>本業</span><span class="timeline-legend__side">副業</span></p>
         <ol class="timeline">
           <li class="is-side"><b>2009　創作・発信活動をはじめる</b><span>イラスト・漫画・小説、ブログ、メルマガ、イベント運営、配信</span></li>
           <li><b>2015　塾の運営会社に新卒入社</b><span>教室運営・営業、全国の採用の取りまとめ、オンライン授業の立ち上げ</span></li>
@@ -145,7 +145,7 @@
   </section>
 </main>
 
-<!-- 相談への誘導（全ページ共通） -->
+<!-- 相談への誘導 -->
 <section class="cta">
   <div class="cta__marquee" aria-hidden="true">Make the most of challenge — Make the most of challenge — Make the most of challenge — Make the most of challenge — </div>
   <div class="container reveal">

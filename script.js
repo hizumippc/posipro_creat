@@ -1,10 +1,5 @@
-// ==========================================================================
-// POSIPRO CREATE v3 の動き
-// ページにその部品があるときだけ動く（ない部品は何もしない）
-// ==========================================================================
-
 // --------------------------------------------------------------------------
-// ヘッダー：スクロールで背景をつける／下にスクロールしたら隠す
+// ヘッダー
 // --------------------------------------------------------------------------
 (function () {
   const header = document.getElementById('header');
@@ -19,7 +14,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 今いるページのメニューに印をつける
   const page = location.pathname.split('/').pop() || 'index.html';
   header.querySelectorAll('.gnav__link').forEach((a) => {
     if (a.getAttribute('href') === page) {
@@ -30,7 +24,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// ハンバーガーメニュー（スマホ）
+// ハンバーガーメニュー
 // --------------------------------------------------------------------------
 (function () {
   const hamburger = document.getElementById('hamburger');
@@ -44,7 +38,6 @@
     document.body.style.overflow = isOpen ? 'hidden' : '';
   };
   hamburger.addEventListener('click', () => setOpen(!gnav.classList.contains('is-open')));
-  // メニューの外（暗くなっているところ）を押しても閉じる
   const backdrop = document.createElement('div');
   backdrop.className = 'nav-backdrop';
   document.body.appendChild(backdrop);
@@ -55,7 +48,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// 下層ページの大きな英字を1文字ずつ出す
+// 下層ページの見出し
 // --------------------------------------------------------------------------
 (function () {
   document.querySelectorAll('[data-split]').forEach((el) => {
@@ -74,7 +67,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// TOP：重ねたカードがマウスに合わせて少し動く
+// TOP：カードの重なり
 // --------------------------------------------------------------------------
 (function () {
   const stack = document.querySelector('[data-stack]');
@@ -92,7 +85,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// TOP：カードの中の画像を、1枚ずつ順番に切りかえる（約2秒ごとにどれかが変わる）
+// TOP：カードの画像の切りかえ
 // --------------------------------------------------------------------------
 (function () {
   const stack = document.querySelector('[data-stack]');
@@ -110,8 +103,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// 数字：運用日数を自動で数える＋画面に入ったら数字がカウントアップ
-// ※ 数字の元は data/ig-data.js の IG_STATS
+// MARKETING：数字
 // --------------------------------------------------------------------------
 (function () {
   if (typeof IG_STATS !== 'undefined') {
@@ -121,9 +113,6 @@
       days,
       perWeek: IG_STATS.postsPerWeek,
       pages: IG_STATS.pagesPerPost,
-      images: IG_STATS.totalImages,
-      posted: IG_STATS.posted,
-      asOf: IG_STATS.asOf.replace(/-/g, '.'),
     };
     document.querySelectorAll('[data-stat]').forEach((el) => {
       const v = values[el.dataset.stat];
@@ -155,8 +144,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// MARKETING：投稿画像を横に流す帯（data/ig-data.js の SNS_WALL を1段で右から左へ）
-// 1投稿ぶん（表紙→2枚目→3枚目）は同じ段に左から順に並べる
+// MARKETING：投稿画像の帯
 // --------------------------------------------------------------------------
 (function () {
   const strip = document.querySelector('[data-feed-strip]');
@@ -169,7 +157,6 @@
     track.className = 'feed-strip__track';
     const list = SNS_WALL.filter((_, i) => i % ROWS === r).flat();
     track.style.setProperty('--dur', `${list.length * 4}s`);
-    // 途切れずにループするよう2回入れる
     [...list, ...list].forEach((src, i) => {
       const img = document.createElement('img');
       img.src = src;
@@ -186,7 +173,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// MARKETING：スマホ枠の中で投稿がめくれる（右の説明と連動）
+// MARKETING：1投稿の組み立て
 // --------------------------------------------------------------------------
 (function () {
   const phone = document.querySelector('[data-phone]');
@@ -213,7 +200,6 @@
     s.addEventListener('click', go);
     s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  // ＜＞ボタンでもめくれる（押したら自動めくりの時間をリセット）
   phone.querySelector('[data-phone-prev]')?.addEventListener('click', () => { show(current - 1); play(); });
   phone.querySelector('[data-phone-next]')?.addEventListener('click', () => { show(current + 1); play(); });
   show(0);
@@ -221,7 +207,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// サムネイルを押すと大きい画像が切りかわる（事例・受注書類アプリ）
+// 画像の切りかえ
 // --------------------------------------------------------------------------
 (function () {
   document.querySelectorAll('[data-gallery]').forEach((g) => {
@@ -241,7 +227,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// DEVELOPMENT：ターミナル風の一行を打ちこむ
+// DEVELOPMENT：コマンド風の1行
 // --------------------------------------------------------------------------
 (function () {
   const el = document.querySelector('[data-type]');
@@ -257,8 +243,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// DESIGN：作品カード・絞り込み・ポップアップ・拡大表示
-// ※ 作品のデータは data/works-data.js（WORKS_DATA / WORKS_TAGS）
+// DESIGN：作品一覧
 // --------------------------------------------------------------------------
 (function () {
   const grid = document.getElementById('worksGrid');
@@ -291,7 +276,6 @@
     return li;
   });
 
-  // 使われているタグだけボタンにする
   if (filter) {
     const used = WORKS_TAGS.filter((t) => WORKS.some((w) => w.tags.includes(t)));
     ['ALL', ...used].forEach((t, i) => {
@@ -392,7 +376,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// スクロールでふわっと出す（.reveal / .reveal-img）
+// スクロール表示
 // --------------------------------------------------------------------------
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -413,9 +397,7 @@
 })();
 
 // --------------------------------------------------------------------------
-// ABOUT：屋号の歩み（その場で止まって、スクロールでカードを1枚ずつめくる）
-// ・ある位置を越えたら、1枚が一気にめくれる（途中では止まらない）
-// ・下の年を押すと、そのカードがいちばん前に来る位置までスクロール
+// ABOUT：屋号の歩み
 // --------------------------------------------------------------------------
 (function () {
   const pin = document.querySelector('[data-story]');
@@ -431,7 +413,7 @@
     current = now;
     cards.forEach((card, i) => {
       card.classList.toggle('is-flipped', i < now);
-      const d = Math.max(i - now, 0); // 下で待っているカードは、少し小さく少し下にずらして重ねる
+      const d = Math.max(i - now, 0);
       card.style.setProperty('--d', d);
     });
     steps.forEach((s, i) => { s.classList.toggle('is-current', i === now); s.setAttribute('aria-current', i === now ? 'step' : 'false'); });
@@ -441,7 +423,6 @@
   const update = () => {
     ticking = false;
     const done = Math.min(Math.max(-pin.getBoundingClientRect().top / room(), 0), 1);
-    // 区切りの真ん中を越えたら次のカードへ
     show(Math.min(Math.round(done * last), last));
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

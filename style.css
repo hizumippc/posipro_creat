@@ -1,38 +1,29 @@
 @charset "UTF-8";
-/* ==========================================================================
-   POSIPRO CREATE v3
-   ・土台は「大人・くすみ色・落ち着き」。ピンクは全ページ共通のメインカラー
-   ・ページごとに body のクラスで雰囲気を切り替える
-       t-home      … TOP / ABOUT / NOW / CONTACT（クリーム色）
-       t-design    … DESIGN（白地・雑誌風）
-       t-marketing … MARKETING（薄いピンク）
-       t-dev       … DEVELOPMENT（黒×ピンク）
-   ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   色・文字の設定（ここを変えるとサイト全体が変わる）
+   色・文字
    -------------------------------------------------------------------------- */
 :root {
-  /* メインカラー（くすみピンク） */
+  /* メインカラー */
   --pink: #E0918A;
   --pink-deep: #C46F69;
   --pink-soft: #F3DEDA;
   --pink-glow: #F4A29A;
 
-  /* 青みのあるグレー */
+  /* グレー */
   --ink: #2E3845;
   --ink-2: #4F5B69;
   --mute: #7F8A97;
   --line: #E6DFD4;
-  --paper: #FDF9EF; /* 明るめのベージュ（TOPなどの段の背景） */
-  --paper-deep: #F8F3EA; /* ページいちばん上の見出し・ヘッダーの背景 */
+  --paper: #FDF9EF;
+  --paper-deep: #F8F3EA;
   --white: #FFFFFF;
 
-  /* MARKETING 用（薄いピンク）※名前は前のまま */
+  /* MARKETING */
   --cream: #FCEFEC;
   --beige: #F5DAD5;
 
-  /* DEVELOPMENT 用（黒） */
+  /* DEVELOPMENT */
   --night: #121212;
   --night-2: #1E1E1E;
   --night-3: #333333;
@@ -48,10 +39,10 @@
   --radius: 14px;
   --radius-l: 24px;
   --header-h: 76px;
-  --gutter: max(20px, 5vw); /* 左右の余白：画面幅の5%（スマホでも20pxは確保） */
+  --gutter: max(20px, 5vw);
 }
 
-/* ページごとの雰囲気 */
+/* ページごとの色 */
 .t-home {
   --bg: var(--paper); --bg-2: var(--white); --fg: var(--ink); --sub: var(--ink-2);
   --muted: var(--mute); --rule: var(--line); --accent: var(--pink-deep);
@@ -95,10 +86,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 .section--alt { background: var(--bg-2); }
 .section--white { background: var(--white); }
-.section--first { padding-top: 20px; }   /* ページ見出しのすぐ下で、同じ色が続く段 */
+.section--first { padding-top: 20px; }
 .sp-only { display: none; }
 
-/* 見出し：英字（細い明朝）＋日本語 */
+/* 見出し */
 .eyebrow {
   display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--f-en); font-style: italic; font-size: 18px; letter-spacing: .08em;
@@ -144,10 +135,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--pink-soft); color: var(--pink-deep);
 }
 .chip--line { background: transparent; border: 1px solid var(--rule); color: var(--sub); }
-.chip--soon { background: #F6EBC9; color: #7A5B12; }
 .t-dev .chip { background: rgba(244, 162, 154, .14); color: var(--pink-glow); }
 .t-dev .chip--line { background: transparent; border-color: var(--night-3); color: var(--night-mute); }
-.t-dev .chip--soon { background: rgba(246, 235, 201, .14); color: #F1DFA9; }
 
 /* --------------------------------------------------------------------------
    ヘッダー
@@ -181,13 +170,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .gnav__link:hover::after, .gnav__link.is-current::after { transform: scaleX(1); transform-origin: left; }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px currentColor; }
-/* 中身＝そのページの背景色、フチ＝まわりの文字の色（どのページでも同じ決まり） */
+
 .dot--design { background: var(--white); }
-.dot--marketing { background: var(--beige); }
 .dot--dev { background: var(--night); }
-/* マーケは丸のフチと「Marketing」の文字を濃いピンクでそろえる */
+
 .dot--marketing { background: var(--pink-deep); box-shadow: inset 0 0 0 1.5px var(--pink-deep); }
-.gnav__link:has(.dot--marketing), .now-item__axis:has(.dot--marketing), .hero__axes li:has(.dot--marketing) { color: var(--pink-deep); }
+.gnav__link:has(.dot--marketing), .hero__axes li:has(.dot--marketing) { color: var(--pink-deep); }
 .t-marketing .page-hero__en { color: var(--pink-deep); }
 .gnav__cta {
   padding: 10px 22px; border-radius: 999px; background: var(--pink-deep); color: #fff;
@@ -219,13 +207,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex; align-items: center; overflow: hidden;
 }
 .hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 620px); }
-/* 文字の1行ずつ、文字の幅だけベージュの帯をしいて読みやすくする（画像はうすくしない） */
+/* 見出しの帯 */
 .hero .hl { background: linear-gradient(90deg, var(--paper-deep) calc(100% - 3.2em), transparent); padding: .15em 3.2em .15em 100vw; margin-left: -100vw; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hero__en .hl { line-height: 2.2; }
 .hero__lead .hl { line-height: 2.3; }
 .hero__title .line > span { background: linear-gradient(90deg, var(--paper-deep) calc(100% - 2em), transparent); padding: 0 2em 0 .2em; margin-left: -.2em; position: relative; white-space: nowrap; }
 .hero__title .line > span::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--paper-deep); }
-.hero__axes { width: fit-content; background: linear-gradient(90deg, var(--paper-deep) calc(100% - 3.2em), transparent); padding: 4px 3.2em 4px 100vw; margin-left: -100vw; }
+.hero__axes { width: fit-content; background: linear-gradient(90deg, var(--paper-deep) calc(100% - 3.2em), transparent); }
 .hero .btn--line { background: var(--paper-deep); }
 .hero .btn--line:hover { background: var(--pink-deep); border-color: var(--pink-deep); color: #fff; }
 .hero__en {
@@ -252,7 +240,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero .btn-row { opacity: 0; animation: fadeUp 1s .9s var(--ease) forwards; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-/* 3枚のカードを重ねたビジュアル（マウスでふわっと動く） */
+/* カードの重なり */
 .stack { position: absolute; z-index: -1; right: 0; margin-top: 18px; width: min(56vw, 720px); aspect-ratio: 1 / 1; }
 .stack__card {
   position: absolute; border-radius: var(--radius-l); overflow: hidden;
@@ -280,7 +268,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* --------------------------------------------------------------------------
-   TOP：3軸のタイル（それぞれのページの色で予告）
+   TOP：3軸のタイル
    -------------------------------------------------------------------------- */
 .axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .axis {
@@ -304,7 +292,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .axis--design { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .axis--design .axis__more { color: var(--pink-deep); }
 .axis--marketing { background: var(--cream); color: #3A3133; }
-/* MARKETING：1投稿8枚を重ねる（余白16px。表紙が左、2枚目以降は右端まで少しずつずらす） */
+/* MARKETINGカードの画像 */
 .axis--marketing .axis__media { position: relative; background: var(--beige); }
 .axis--marketing .axis__media img { position: absolute; top: 16px; left: 16px; z-index: 8; width: auto; height: calc(100% - 32px); aspect-ratio: 3 / 4; border-radius: 6px; box-shadow: 3px 0 10px rgba(58, 49, 51, .18); }
 .axis--marketing .axis__media img:nth-child(2) { left: calc(16px + (53.125% - 8px) * 1 / 7); z-index: 7; }
@@ -314,28 +302,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .axis--marketing .axis__media img:nth-child(6) { left: calc(16px + (53.125% - 8px) * 5 / 7); z-index: 3; }
 .axis--marketing .axis__media img:nth-child(7) { left: calc(16px + (53.125% - 8px) * 6 / 7); z-index: 2; }
 .axis--marketing .axis__media img:nth-child(8) { left: calc(16px + (53.125% - 8px) * 7 / 7); z-index: 1; }
-/* DEVELOPMENT：アプリの実際の画面を余白16pxで丸ごと見せる（角丸で欠けない。後ろはDEVページ右上の丸と同じグレーで、カード本体の黒と一段分ける） */
+/* DEVELOPMENTカードの画像 */
 .axis--dev .axis__media { padding: 16px; display: flex; justify-content: center; background: var(--night-3); }
 .axis--dev .axis__media img { width: auto; aspect-ratio: 14 / 9; border-radius: 6px; }
 .axis--marketing .axis__more { color: var(--pink-deep); }
 .axis--dev { background: var(--night); color: var(--night-text); }
 .axis--dev .axis__en { color: #fff; }
 .axis--dev .axis__more { color: var(--pink-glow); }
-
-/* --------------------------------------------------------------------------
-   Now（TOPの抜粋とNOWページ共通）
-   -------------------------------------------------------------------------- */
-.now-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.now-item { display: grid; grid-template-columns: 160px 1fr auto; gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--rule); }
-.now-item__axis { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-en); font-size: 17px; letter-spacing: .08em; color: var(--sub); }
-.now-item__title { font-family: var(--f-serif); font-weight: 600; font-size: 19px; }
-.now-item__text { margin: 6px 0 0; font-size: 14px; color: var(--sub); }
-.now-item__state { font-size: 12px; white-space: nowrap; }
-.now-item__link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
-.now-item__link:hover { text-decoration: underline; }
-.now-month { font-family: var(--f-en); font-size: clamp(56px, 8vw, 110px); line-height: 1; letter-spacing: .02em; }
-.now-updated { margin: 10px 0 40px; font-size: 13px; color: var(--muted); }
-.now-month small { font-size: .3em; font-style: italic; margin-left: 12px; color: var(--accent); }
 
 /* --------------------------------------------------------------------------
    下層ページの見出し
@@ -352,12 +325,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .page-hero__jp { margin: 22px 0 0; font-family: var(--f-serif); font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: .1em; }
 .page-hero__lead { margin: 18px 0 0; max-width: 38em; color: var(--sub); }
 
-/* 各ページ：雑誌の柱のような縦書きライン（文言はHTMLの data-colophon） */
+/* 縦書きライン */
 .page-hero[data-colophon]::after {
   content: attr(data-colophon); position: absolute; right: 24px; top: calc(var(--header-h) + 40px);
   writing-mode: vertical-rl; font-family: var(--f-en); font-style: italic; letter-spacing: .3em; font-size: 13px; color: var(--mute);
 }
-/* DESIGN・MARKETING・DEVELOPMENT：右上の大きな円（開いたとき小さい点から広がって止まる） */
+/* 右上の円 */
 .t-design .page-hero, .t-marketing .page-hero, .t-dev .page-hero { z-index: 0; }
 .t-design .page-hero::before, .t-marketing .page-hero::before, .t-dev .page-hero::before {
   content: ""; position: absolute; width: 46vw; aspect-ratio: 1; border-radius: 50%;
@@ -368,7 +341,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .t-marketing { --hero-circle: var(--beige); }
 .t-dev { --hero-circle: var(--night-3); }
 @keyframes circleGrow { from { transform: scale(0); } to { transform: scale(1); } }
-/* DEVELOPMENT：うっすら方眼とピンクの光 */
+/* DEVELOPMENTの背景 */
 .t-dev .page-hero {
   background:
     radial-gradient(600px 300px at 85% 20%, rgba(244, 162, 154, .16), transparent 70%),
@@ -376,7 +349,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 40px 40px;
 }
 .t-dev .page-hero__en { color: #fff; }
-/* DEVELOPMENT：コマンド入力風の1行（文字は script.js で1文字ずつ出す） */
+/* コマンド風の1行 */
 .term {
   margin-top: 30px; font-family: var(--f-mono); font-size: 14px; color: var(--night-mute);
   padding: 14px 18px; border-radius: 10px; background: rgba(0, 0, 0, .25); border: 1px solid var(--night-3); max-width: 560px;
@@ -386,7 +359,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* --------------------------------------------------------------------------
-   事例（課題→考えたこと→やったこと→結果）
+   事例
    -------------------------------------------------------------------------- */
 .case { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: start; padding: clamp(48px, 6vw, 80px) 0; border-top: 1px solid var(--rule); }
 .case:first-of-type { border-top: 0; padding-top: 0; }
@@ -459,7 +432,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lightbox__close { position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 22px; }
 
 /* --------------------------------------------------------------------------
-   できること（MARKETING・DEVELOPMENT共通：カード＋うすい枠）
+   できること
    -------------------------------------------------------------------------- */
 .ask { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .ask__item { padding: 30px 28px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--rule); }
@@ -505,7 +478,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stat__label { margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--sub); }
 .stat__label small { display: block; font-weight: 400; color: var(--muted); letter-spacing: .04em; }
 
-/* 投稿画像を横に流す帯 */
+/* 投稿画像の帯 */
 .feed-strip { margin-top: 48px; display: grid; gap: 14px; overflow: hidden; }
 .feed-strip__row { overflow: hidden; }
 .feed-strip__track { display: flex; gap: 14px; width: max-content; animation: stripLeft var(--dur, 120s) linear infinite; }
@@ -517,7 +490,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes stripLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
 @media (prefers-reduced-motion: reduce) { .feed-strip__track { animation: none; } .feed-strip__row { overflow-x: auto; } }
 
-/* 1投稿の組み立て（スマホ枠＋説明） */
+/* 1投稿の組み立て */
 .anatomy { display: grid; grid-template-columns: 360px 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
 .phone {
   position: relative; width: 100%; max-width: 340px; margin-inline: auto;
@@ -559,14 +532,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .steps li.is-active { background: var(--cream); }
 .steps li.is-active::before { color: var(--pink-deep); }
 .steps b { display: block; font-family: var(--f-serif); font-size: 16px; transition: transform .3s var(--ease), color .3s; }
-/* 選ばれている項目（うすピンクの面）と区別するため、ホバーは枠線だけ */
+
 .steps li:not(.is-active):hover { box-shadow: inset 0 0 0 1px var(--pink); }
 .steps li:not(.is-active):hover::before { color: var(--pink-deep); }
 .steps li:not(.is-active):hover b { transform: translateX(4px); color: var(--pink-deep); }
 .steps span { font-size: 13px; color: var(--sub); }
 
 /* --------------------------------------------------------------------------
-   DEVELOPMENT：Lab（ゲーム）とツール
+   DEVELOPMENT：Lab・ツール
    -------------------------------------------------------------------------- */
 .lab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .lab-card {
@@ -619,10 +592,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .name-card__word span { color: var(--pink-deep); }
 .name-card__sub { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--sub); }
 .name-card p { margin: 16px 0 0; font-size: 14px; color: var(--sub); }
-/* 屋号の歩み：ふだんは縦並び。JSが動くと「めくるカード」になる */
+/* 屋号の歩み */
 .story { display: grid; gap: 20px; max-width: 760px; margin-inline: auto; }
 .story__progress { display: none; }
-.is-deck .story-pin { height: calc(100svh + 120svh); } /* めくるぶんのスクロール量 */
+.is-deck .story-pin { height: calc(100svh + 120svh); }
 .is-deck .story-stage { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 10px) 0 30px; }
 .is-deck .story-stage > .container { width: min(1180px, 100% - var(--gutter) * 2); }
 .is-deck .story { gap: 0; grid-template-areas: "card"; }
@@ -631,7 +604,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transform: translateY(calc(var(--d, 0) * 14px)) scale(calc(1 - var(--d, 0) * .04));
   transition: transform .6s var(--ease), opacity .6s var(--ease);
 }
-/* めくれたカード：上のふちを軸に、カレンダーのように手前へめくれて消える */
+/* めくれたカード */
 .is-deck .story__item.is-flipped { transform: perspective(1400px) rotateX(100deg); opacity: 0; pointer-events: none; transition: transform .6s var(--ease), opacity .3s .3s; }
 .is-deck .story__progress { display: flex; justify-content: center; gap: 18px; list-style: none; margin: 22px 0 0; padding: 0; font-family: var(--f-en); font-size: 15px; letter-spacing: .08em; color: var(--muted); }
 .is-deck .story__progress button { padding: 6px 4px; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
@@ -655,7 +628,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mvv .values li { display: block; padding: 0; border: 0; font-size: 14px; color: var(--sub); }
 .values b { margin-right: 10px; color: var(--pink-deep); }
 .values small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
-/* 各ページの背景色にそろえる（TOPの3枚と同じ） */
+
 .mvv { list-style: none; margin: 0; padding: 0; }
 .mvv > li { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 32px 0; border-top: 1px solid var(--rule); }
 .mvv > li:last-child { border-bottom: 1px solid var(--rule); }
@@ -674,7 +647,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .timeline li::before { content: ""; position: absolute; left: -5px; top: .7em; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--pink-deep); }
 .timeline b { display: block; font-size: 15px; }
 .timeline span { font-size: 14px; color: var(--sub); }
-/* 年表：本業＝黒、副業＝ピンク */
+/* 年表 */
 .timeline li::before { border-color: var(--fg); }
 .timeline li.is-side::before { background: var(--pink-deep); border-color: var(--pink-deep); }
 .timeline li.is-side b { color: var(--pink-deep); }
@@ -755,7 +728,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .footer__bottom { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; justify-content: space-between; font-size: 12px; }
 
 /* --------------------------------------------------------------------------
-   スクロールでふわっと出す
+   スクロール表示
    -------------------------------------------------------------------------- */
 .js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .js-reveal .reveal.is-in { opacity: 1; transform: none; }
@@ -763,7 +736,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .js-reveal .reveal-img.is-in > * { clip-path: inset(0 0 0 0); }
 
 /* --------------------------------------------------------------------------
-   見出し用の p が、まわりの「p の文字サイズ」に負けないようにする
+   見出しの文字サイズ
    -------------------------------------------------------------------------- */
 .name-card .name-card__word { margin: 0; font-size: clamp(48px, 6vw, 80px); color: var(--fg); }
 .name-card .name-card__sub { margin: 10px 0 0; font-size: 13px; font-weight: 700; }
@@ -811,7 +784,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .axes { grid-template-columns: 1fr; }
   .axis { min-height: 0; }
   .ask { grid-template-columns: 1fr; }
-  .now-item { grid-template-columns: 1fr; gap: 6px; }
   .case, .case--rev { grid-template-columns: 1fr; }
   .case--rev .case__media { order: 0; }
   .case__media { position: static; }
@@ -845,7 +817,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .tool__links .btn { width: auto; }
 }
 
-/* 動きを減らす設定の人には、アニメーションを止める */
+/* 動きを減らす設定 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero__title .line > span, .page-hero__en .ch, .hero__lead, .hero__axes, .hero .btn-row, .stack__card { transform: none; opacity: 1; }
