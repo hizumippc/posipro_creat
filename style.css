@@ -780,7 +780,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero__scroll { display: none; }
   .hero__axes { font-size: 17px; gap: 6px 18px; }
   .hero__grid { grid-template-columns: 1fr; }
-  .stack { right: auto; left: 50%; translate: -50% 0; width: min(110vw, 620px); }
+  .stack { display: none; }
   .axes { grid-template-columns: 1fr; }
   .axis { min-height: 0; }
   .ask { grid-template-columns: 1fr; }
