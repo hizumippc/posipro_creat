@@ -53,8 +53,11 @@
 (function () {
   document.querySelectorAll('[data-split]').forEach((el) => {
     const text = el.textContent;
-    el.setAttribute('aria-label', text);
     el.textContent = '';
+    const label = document.createElement('span');
+    label.className = 'visually-hidden';
+    label.textContent = text;
+    el.appendChild(label);
     [...text].forEach((c, i) => {
       const s = document.createElement('span');
       s.className = 'ch';
@@ -257,11 +260,11 @@
   const cards = WORKS.map((work, index) => {
     const li = document.createElement('li');
     li.className = 'works__card reveal';
-    li.tabIndex = 0;
-    li.setAttribute('role', 'button');
-    li.setAttribute('aria-label', `${work.title}の詳細を見る`);
-    li.innerHTML = `<div class="works__card-media"><img src="${workImages(work)[0]}" alt="" loading="lazy"></div>
-      <p class="works__card-title"></p><ul class="works__card-tags"></ul>`;
+    li.innerHTML = `<button type="button" class="works__card-btn"><span class="works__card-media"><img src="${workImages(work)[0]}" width="1600" height="1000" alt="" loading="lazy"></span>
+      <span class="works__card-title"></span></button><ul class="works__card-tags"></ul>`;
+    const btn = li.querySelector('.works__card-btn');
+    btn.setAttribute('aria-label', `${work.title}の詳細を見る`);
+    li.querySelector('img').alt = work.title;
     li.querySelector('.works__card-title').textContent = work.title;
     const tags = li.querySelector('.works__card-tags');
     work.tags.forEach((t) => {
@@ -270,8 +273,7 @@
       c.textContent = t;
       tags.appendChild(c);
     });
-    li.addEventListener('click', () => open(index));
-    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(index); } });
+    btn.addEventListener('click', () => open(index));
     grid.appendChild(li);
     return li;
   });
@@ -299,8 +301,12 @@
   if (!modal) return;
   const imgs = document.getElementById('worksModalImages');
   const tagsEl = document.getElementById('worksModalTags');
-  const title = document.getElementById('worksModalTitle');
   const desc = document.getElementById('worksModalDesc');
+  const title = document.createElement('h3');
+  title.className = 'works-modal__title';
+  title.id = 'worksModalTitle';
+  desc.before(title);
+  modal.querySelector('[role="dialog"]').setAttribute('aria-labelledby', title.id);
   const close = document.getElementById('worksModalClose');
   let lastFocus = null;
 
@@ -356,18 +362,21 @@
   close.addEventListener('click', shut);
 
   const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImage');
+  const lbImg = document.createElement('img');
+  lbImg.className = 'lightbox__image';
+  const lbCloseBtn = document.getElementById('lightboxClose');
   const lbClose = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); };
   imgs.addEventListener('click', (e) => {
     const img = e.target.closest('img');
     if (!img) return;
     lbImg.src = img.src;
     lbImg.alt = img.alt;
+    if (!lbImg.isConnected) lbCloseBtn.before(lbImg);
     lb.classList.add('is-open');
     lb.setAttribute('aria-hidden', 'false');
   });
   document.getElementById('lightboxOverlay').addEventListener('click', lbClose);
-  document.getElementById('lightboxClose').addEventListener('click', lbClose);
+  lbCloseBtn.addEventListener('click', lbClose);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (lb.classList.contains('is-open')) lbClose();
